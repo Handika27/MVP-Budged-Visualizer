@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense & Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Memanggil Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Expense & Budget Visualizer</h1>
+            <button id="theme-toggle" class="btn secondary">🌓 Toggle Theme</button>
+        </header>
+
+        <section class="card balance-card">
+            <h2>TOTAL BALANCE</h2>
+            <h1 id="total-balance">Rp0</h1>
+        </section>
+
+        <div class="grid-layout">
+            <!-- Form Input -->
+            <section class="card">
+                <h3>Add Transaction</h3>
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label for="item-name">Item Name</label>
+                        <input type="text" id="item-name" placeholder="e.g., Coffee" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-amount">Jumlah (Rp)</label>
+                        <input type="number" id="item-amount" step="1" placeholder="e.g., 50000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-category">Category</label>
+                        <select id="item-category" required>
+                            <option value="" disabled selected>Select category</option>
+                            <!-- Default Categories -->
+                        </select>
+                    </div>
+                    <!-- Custom Category Challenge -->
+                    <div class="form-group custom-category-group">
+                        <input type="text" id="new-category" placeholder="Add custom category...">
+                        <button type="button" id="add-category-btn" class="btn secondary">Add</button>
+                    </div>
+                    <button type="submit" class="btn primary">Add Transaction</button>
+                </form>
+            </section>
+
+            <div class="right-column">
+                <!-- Visual Chart -->
+                <section class="card">
+                    <h3>Spending by Category</h3>
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Transaction List -->
+                <section class="card">
+                    <div class="list-header">
+                        <h3>Transactions</h3>
+                        <!-- Sort Challenge -->
+                        <select id="sort-transactions" class="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="amount-high">Amount: High to Low</option>
+                            <option value="amount-low">Amount: Low to High</option>
+                            <option value="category">Category</option>
+                        </select>
+                    </div>
+                    <ul id="transaction-list" class="scrollable-list"></ul>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
